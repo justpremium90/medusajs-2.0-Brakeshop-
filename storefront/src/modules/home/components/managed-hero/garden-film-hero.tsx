@@ -1,5 +1,6 @@
 "use client"
 
+import LinkArrow from "@modules/common/icons/link-arrow"
 import { T, I18nElement } from "@lib/i18n/client"
 import { useEffect, useRef, useState } from "react"
 import useVisibleMedia from "@lib/hooks/use-visible-media"
@@ -199,7 +200,7 @@ export default function GardenFilmHero() {
         </h2>
         <LocalizedClientLink href="/store" className="garden-film-cta">
           <T>Koleksiyonu keşfet </T>
-          <span aria-hidden="true">↗</span>
+          <LinkArrow />
         </LocalizedClientLink>
       </div>
       <div className="garden-film-bottom">
@@ -211,7 +212,7 @@ export default function GardenFilmHero() {
           aria-label={`${film.title} — YouTube’da izle`}
         >
           <T>Film: </T>
-          <T>{film.creator}</T> <span aria-hidden="true">↗</span>
+          <T>{film.creator}</T> <LinkArrow diagonal />
         </I18nElement>
         {motionAllowed && !failed ? (
           <I18nElement

@@ -1,3 +1,4 @@
+import LinkArrow from "@modules/common/icons/link-arrow"
 import { T } from "@lib/i18n/client"
 import { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
@@ -78,9 +79,10 @@ export default function ProductPreview({ product }: Props) {
         ) : (
           <LocalizedClientLink
             href={`/products/${product.handle}`}
-            className="garden-product-action"
+            className="garden-product-action gap-2"
           >
-            <T>Seçenekleri incele →</T>
+            <T>Seçenekleri incele</T>
+            <LinkArrow />
           </LocalizedClientLink>
         )}
       </div>

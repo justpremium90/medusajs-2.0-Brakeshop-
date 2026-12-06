@@ -106,10 +106,6 @@
   gap: 75px;
   border-color: white;
 }
-.garden-film-cta > span {
-  font-size: 21px;
-  font-weight: 300;
-}
 .garden-film-bottom {
   position: absolute;
   bottom: max(28px, env(safe-area-inset-bottom));

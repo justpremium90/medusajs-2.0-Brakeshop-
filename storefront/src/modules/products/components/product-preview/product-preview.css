@@ -35,10 +35,12 @@
   letter-spacing: -0.035em;
 }
 .garden-curated-title {
-  margin-top: 16px;
   max-width: 700px;
 }
 .garden-collection-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   flex-shrink: 0;
   padding-block: 12px;
   border-bottom: 1px solid #7f8474;
@@ -98,9 +100,9 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
+  border: 1px solid #30372b24;
   background: #f8f7f3ed;
   color: #30372b;
-  font-size: 21px;
   opacity: 0;
   transform: translateY(6px);
   transition: opacity 0.25s, transform 0.35s;
@@ -239,9 +241,6 @@ html[dir="rtl"] :is(.garden-curated-title, .garden-listing-title) {
     align-items: start;
     gap: 16px;
     margin-bottom: 30px;
-  }
-  .garden-curated-title {
-    margin-top: 12px;
   }
   .garden-product-title {
     font-size: 20px;
