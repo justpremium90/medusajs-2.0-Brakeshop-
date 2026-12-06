@@ -1,5 +1,5 @@
 import { T, I18nElement } from "@lib/i18n/client"
-import { ArrowUpRightMini, LightBulb } from "@medusajs/icons"
+import { LightBulb } from "@medusajs/icons"
 import { Button, Heading, Text } from "@medusajs/ui"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import NextSteps from "./next-steps"
@@ -90,7 +90,6 @@ const Hero = () => {
               data-testid="hero-tutorial-link"
             >
               <T>Visit the tutorial</T>
-              <ArrowUpRightMini />
             </a>
 
             <LocalizedClientLink href="/store">
@@ -137,7 +136,6 @@ const Hero = () => {
                   data-testid="hero-repo-link"
                 >
                   <T>{REPO_SLUG}</T>
-                  <ArrowUpRightMini />
                 </a>
               </Text>
             </div>
@@ -164,7 +162,6 @@ const Hero = () => {
                 data-testid="hero-mos-link"
               >
                 <T>myownsuite.org</T>
-                <ArrowUpRightMini />
               </a>
             </div>
           </div>

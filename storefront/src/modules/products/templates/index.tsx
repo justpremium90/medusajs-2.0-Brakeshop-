@@ -96,11 +96,9 @@ export default function ProductTemplate({
             <div className="pdp-detail-links">
               <a href="#product-details">
                 <T>Ölçüler & ürün detayları </T>
-                <span aria-hidden="true">↗</span>
               </a>
               <LocalizedClientLink href="/care-guide">
                 <T>Kullanım & bakım </T>
-                <span aria-hidden="true">↗</span>
               </LocalizedClientLink>
             </div>
           </div>
@@ -152,7 +150,6 @@ export default function ProductTemplate({
             }
           >
             <T>Koleksiyona dön </T>
-            <span aria-hidden="true">↗</span>
           </LocalizedClientLink>
         </div>
       </div>

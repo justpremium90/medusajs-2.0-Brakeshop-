@@ -70,7 +70,7 @@ export default function ProductTabs({
           </T>
         </p>
         <LocalizedClientLink href="/care-guide" className="pdp-text-link">
-          <T>Bakım rehberini inceleyin ↗</T>
+          <T>Bakım rehberini inceleyin</T>
         </LocalizedClientLink>
       </details>
     </div>

@@ -61,7 +61,6 @@ export default function CollectionMenu() {
                     </span>
                     <LocalizedClientLink href="/store" onClick={() => close()}>
                       <T>Tümünü keşfet </T>
-                      <span aria-hidden="true">↗</span>
                     </LocalizedClientLink>
                   </div>
                   <ul>
@@ -72,7 +71,6 @@ export default function CollectionMenu() {
                           onClick={() => close()}
                         >
                           <T>{category.label}</T>
-                          <span aria-hidden="true">↗</span>
                         </LocalizedClientLink>
                       </li>
                     ))}
@@ -98,7 +96,6 @@ export default function CollectionMenu() {
                   </div>
                   <span>
                     <T>Birlikte geçirilen zaman </T>
-                    <span aria-hidden="true">↗</span>
                   </span>
                 </LocalizedClientLink>
               </div>

@@ -215,7 +215,6 @@ export default function ProductActions({
           data-testid="add-product-button"
         >
           <T>{buttonLabel}</T>
-          <span aria-hidden="true">↗</span>
         </Button>
         <p className="pdp-availability" role="status">
           <span className={inStock ? "is-available" : ""} aria-hidden="true" />

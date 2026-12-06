@@ -190,7 +190,7 @@
   height: 54px;
   padding-inline: 22px;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   border-radius: 0;
   background: #30382a;
   color: #fff;
@@ -211,10 +211,6 @@
   border-color: #daddd0;
   cursor: not-allowed;
   opacity: 1;
-}
-.pdp-add-button > span {
-  font-size: 18px;
-  font-weight: 300;
 }
 .pdp-availability {
   display: flex;
@@ -262,10 +258,6 @@
   font-size: 11px;
   color: #4b5041;
   transition: padding-inline 200ms;
-}
-.pdp-detail-links a span {
-  font-size: 17px;
-  color: #6f7564;
 }
 .pdp-detail-links a:hover {
   padding-inline: 4px;
@@ -434,9 +426,6 @@
   display: inline-flex;
   gap: 30px;
   align-items: center;
-}
-.pdp-collection-footer a span {
-  font-size: 20px;
 }
 @keyframes pdp-information-enter {
   from {

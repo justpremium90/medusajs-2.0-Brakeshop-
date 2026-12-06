@@ -237,20 +237,9 @@
   line-height: 1.5;
   transition: color 180ms;
 }
-.garden-collection-categories li a > span {
-  font-size: 14px;
-  opacity: 0;
-  transform: translate(-4px, 3px);
-  transition: opacity 180ms, transform 180ms;
-}
 .garden-collection-categories li a:hover,
 .garden-collection-categories li a:focus-visible {
   color: #858b76;
-}
-.garden-collection-categories li a:hover > span,
-.garden-collection-categories li a:focus-visible > span {
-  opacity: 1;
-  transform: none;
 }
 .garden-collection-categories > p {
   margin-top: 24px;
@@ -288,10 +277,6 @@
   font-family: Georgia, "Times New Roman", serif;
   font-size: 24px;
   letter-spacing: -0.035em;
-}
-.garden-collection-feature > span > span {
-  font-family: inherit;
-  font-size: 20px;
 }
 .garden-collection-transition {
   transition: opacity 220ms ease, transform 220ms ease;
@@ -396,7 +381,6 @@
   .garden-collection-trigger::after,
   .garden-collection-trigger svg,
   .garden-collection-categories li a,
-  .garden-collection-categories li a > span,
   .garden-collection-feature img,
   .garden-collection-transition {
     transition: none;
