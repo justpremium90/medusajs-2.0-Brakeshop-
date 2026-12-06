@@ -1,8 +1,4 @@
-export default function LinkArrow({
-  diagonal = false,
-}: {
-  diagonal?: boolean
-}) {
+export default function LinkArrow() {
   return (
     <svg
       aria-hidden="true"
@@ -16,13 +12,7 @@ export default function LinkArrow({
       strokeLinejoin="round"
       className="shrink-0 rtl:-scale-x-100"
     >
-      <path
-        d={
-          diagonal
-            ? "M4 12 12 4M6 4h6v6"
-            : "M2.5 8h10.75M9 3.75 13.25 8 9 12.25"
-        }
-      />
+      <path d="M2.5 8h10.75M9 3.75 13.25 8 9 12.25" />
     </svg>
   )
 }

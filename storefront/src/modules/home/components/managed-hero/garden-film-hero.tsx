@@ -212,7 +212,7 @@ export default function GardenFilmHero() {
           aria-label={`${film.title} — YouTube’da izle`}
         >
           <T>Film: </T>
-          <T>{film.creator}</T> <LinkArrow diagonal />
+          <T>{film.creator}</T>
         </I18nElement>
         {motionAllowed && !failed ? (
           <I18nElement

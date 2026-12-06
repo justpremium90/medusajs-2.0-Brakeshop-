@@ -1,6 +1,6 @@
 import { T } from "@lib/i18n/client"
 import Image from "next/image"
-import { ArrowUpRightMini, PlaySolid } from "@medusajs/icons"
+import { PlaySolid } from "@medusajs/icons"
 import { Text, clx } from "@medusajs/ui"
 
 /**
@@ -113,7 +113,6 @@ const NextSteps = () => {
                 </Text>
                 <span className="mt-1 flex items-center gap-x-1 text-ui-fg-interactive txt-small">
                   <T>Watch the setup video</T>
-                  <ArrowUpRightMini />
                 </span>
               </div>
             </a>
