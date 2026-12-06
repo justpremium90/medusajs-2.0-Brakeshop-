@@ -163,17 +163,17 @@
     "اختر المواصفات",
     "Выберите параметры"
   ],
-  "Seçenekleri incele →": [
-    "Seçenekleri incele →",
-    "Explore options →",
-    "استعرض الخيارات ←",
-    "Смотреть варианты →"
+  "Seçenekleri incele": [
+    "Seçenekleri incele",
+    "Explore options",
+    "استعرض الخيارات",
+    "Смотреть варианты"
   ],
-  "Explore options →": [
-    "Seçenekleri incele →",
-    "Explore options →",
-    "استعرض الخيارات ←",
-    "Смотреть варианты →"
+  "Explore options": [
+    "Seçenekleri incele",
+    "Explore options",
+    "استعرض الخيارات",
+    "Смотреть варианты"
   ],
   "Ürün sepete eklenemedi. Lütfen tekrar deneyin.": [
     "Ürün sepete eklenemedi. Lütfen tekrar deneyin.",
@@ -708,8 +708,8 @@
     "موائد تجمعنا وذكريات تدوم",
     "Долгие обеды, тёплые воспоминания"
   ],
-  "Keşfet →": ["Keşfet →", "Explore →", "اكتشف ←", "Смотреть →"],
-  "Explore →": ["Keşfet →", "Explore →", "اكتشف ←", "Смотреть →"],
+  "Keşfet": ["Keşfet", "Explore", "اكتشف", "Смотреть"],
+  "Explore": ["Keşfet", "Explore", "اكتشف", "Смотреть"],
   "Pip Garden / Dışarıda yaşam": [
     "Pip Garden / Dışarıda yaşam",
     "Pip Garden / Outdoor living",
@@ -848,17 +848,11 @@
     "من الملمس الطبيعي لخشب الإيروكو إلى الخطوط النقية للألمنيوم، اكتشف أثاثًا يلائم مساحتك وأسلوب حياتك. قارن المقاسات والخامات والألوان لتصنع ركنك الخاص في الهواء الطلق.",
     "От природной текстуры ироко до лаконичных линий алюминия — откройте мебель, созданную для вашего пространства и образа жизни. Выберите размеры, материалы и цвета для собственного уголка отдыха под открытым небом."
   ],
-  "Tüm koleksiyon →": [
-    "Tüm koleksiyon →",
-    "The full collection →",
-    "المجموعة الكاملة ←",
-    "Вся коллекция →"
-  ],
-  "The full collection →": [
-    "Tüm koleksiyon →",
-    "The full collection →",
-    "المجموعة الكاملة ←",
-    "Вся коллекция →"
+  "Tüm koleksiyon": [
+    "Tüm koleksiyon",
+    "The full collection",
+    "المجموعة الكاملة",
+    "Вся коллекция"
   ],
   "Açık havaya yakışanlar": [
     "Açık havaya yakışanlar",

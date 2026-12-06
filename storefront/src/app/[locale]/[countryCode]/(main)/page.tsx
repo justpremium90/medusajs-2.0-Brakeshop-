@@ -1,8 +1,8 @@
 import { localizeMetadata } from "@lib/i18n/metadata"
 import { T, I18nElement } from "@lib/i18n/client"
-import { Metadata } from "next"
 import Hero from "@modules/home/components/managed-hero"
-import HomeBestSellers from "@modules/home/components/home-best-sellers"
+import HomeCategoryProducts from "@modules/home/components/home-category-products"
+import LinkArrow from "@modules/common/icons/link-arrow"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { getRegion } from "@lib/data/regions"
 const pageMetadata = {
@@ -26,19 +26,21 @@ export default async function Home({
         <T>Pip Garden bahçe ve dış mekan mobilyaları</T>
       </h1>
       <Hero />
-      <section className="grid gap-5 bg-[#f6f5f2] px-4 py-12 small:grid-cols-3 small:px-8 large:px-12">
+      {region && (
+        <HomeCategoryProducts
+          region={region}
+          countryCode={countryCode}
+          handle="oturma-gruplari"
+          title="Oturma grupları"
+        />
+      )}
+      <section className="grid gap-5 bg-[#f6f5f2] px-5 py-10 small:grid-cols-2 small:px-12 small:py-14">
         {[
           {
             title: "Birlikte geçirilen zaman",
             label: "Oturma grupları",
             handle: "oturma-gruplari",
             image: "entry_slider_image_1.jpeg",
-          },
-          {
-            title: "Günün en sakin köşesi",
-            label: "Salıncak takımları",
-            handle: "salincak-takimlari",
-            image: "entry_slider_image_5.jpeg",
           },
           {
             title: "Uzun sofralar, güzel anılar",
@@ -56,24 +58,25 @@ export default async function Home({
               as="img"
               src={`/images/garden/${c.image}`}
               alt={c.label}
-              className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              loading="lazy"
+              className="aspect-[4/3] w-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.03] small:aspect-[16/10]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
             <div className="absolute bottom-6 start-6 text-white">
               <p className="text-[10px] uppercase tracking-[.13em]">
                 <T>{c.label}</T>
               </p>
-              <h2 className="mt-2 text-[25px] leading-tight">
+              <h2 className="mt-2 font-serif text-[28px] leading-tight">
                 <T>{c.title}</T>
               </h2>
-              <span className="mt-4 inline-block border-b border-white/70 pb-1 text-xs">
-                <T>Keşfet →</T>
+              <span className="mt-4 inline-flex items-center gap-3 border-b border-white/70 pb-1.5 text-xs">
+                <T>Keşfet</T>
+                <LinkArrow />
               </span>
             </div>
           </LocalizedClientLink>
         ))}
       </section>
-      {region && <HomeBestSellers region={region} countryCode={countryCode} />}
       <section className="grid gap-8 bg-[#111211] px-5 py-16 text-white small:grid-cols-2 small:px-12 small:py-24">
         <p className="text-xs uppercase tracking-[.18em] text-white/55">
           <T>Pip Garden / Dışarıda yaşam</T>
@@ -94,12 +97,21 @@ export default async function Home({
           </p>
           <LocalizedClientLink
             href="/store"
-            className="mt-8 inline-block border-b border-white pb-2 text-xs uppercase tracking-widest"
+            className="mt-8 inline-flex items-center gap-3 border-b border-white/70 pb-2 text-xs uppercase tracking-widest hover:border-white"
           >
-            <T>Tüm koleksiyon →</T>
+            <T>Tüm koleksiyon</T>
+            <LinkArrow />
           </LocalizedClientLink>
         </div>
       </section>
+      {region && (
+        <HomeCategoryProducts
+          region={region}
+          countryCode={countryCode}
+          handle="salincak-takimlari"
+          title="Salıncak takımları"
+        />
+      )}
     </>
   )
 }

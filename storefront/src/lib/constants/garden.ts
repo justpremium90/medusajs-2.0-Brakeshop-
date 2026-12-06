@@ -50,16 +50,3 @@ export const GARDEN_CATEGORIES = [
     href: "/categories/sezlonglar",
   },
 ] as const
-
-export const GARDEN_FEATURED_HANDLES = [
-  "kapadokya-plus-masa-takimi-iroko",
-  "roma-vip-ipli-salincak-takimi-aluminyum",
-  "kapadokya-plus-oturma-grubu-iroko",
-  "bar-vip-masa-takimi-iroko-1",
-  "iroko-amiral-salincak-takimi",
-  "bambi-keyif-seti-iroko",
-  "kartepe-bahce-salincagi",
-  "bodrum-salincak-takimi-rattan",
-  "amiral-oturma-grubu-iroko",
-  "nart05-sapanca-aluminyum-salincak",
-]

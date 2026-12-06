@@ -1,5 +1,6 @@
 "use client"
 
+import LinkArrow from "@modules/common/icons/link-arrow"
 import { useState } from "react"
 import { useT } from "@lib/i18n/client"
 
@@ -56,7 +57,7 @@ export default function ProductPhoto({
         />
       )}
       <span className="garden-product-photo-arrow" aria-hidden="true">
-        ↗
+        <LinkArrow />
       </span>
     </div>
   )
