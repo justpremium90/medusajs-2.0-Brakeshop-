@@ -349,6 +349,19 @@ export async function submitPromotionForm(
 }
 
 // TODO: Pass a POJO instead of a form entity here
+async function getCheckoutRegions() {
+  const { regions } = await sdk.client.fetch<HttpTypes.StoreRegionListResponse>(
+    "/store/regions",
+    { method: "GET", cache: "no-store" }
+  )
+  return regions
+}
+
+export async function getCheckoutCountries() {
+  const regions = await getCheckoutRegions()
+  return (regions ?? []).flatMap((region) => region.countries ?? [])
+}
+
 export async function setAddresses(currentState: unknown, formData: FormData) {
   try {
     if (!formData) {
@@ -391,6 +404,13 @@ export async function setAddresses(currentState: unknown, formData: FormData) {
         province: formData.get("billing_address.province"),
         phone: formData.get("billing_address.phone"),
       }
+    const countryCode = String(data.shipping_address.country_code ?? "").toLowerCase()
+    const regions = await getCheckoutRegions()
+    const region = regions?.find((candidate) =>
+      candidate.countries?.some((country) => country.iso_2 === countryCode)
+    )
+    if (!region) throw new Error("Selected country is not available for checkout")
+    data.region_id = region.id
     await updateCart(data)
   } catch (e: any) {
     return e.message
