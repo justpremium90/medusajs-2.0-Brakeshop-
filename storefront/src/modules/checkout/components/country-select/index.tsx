@@ -33,7 +33,7 @@ const CountrySelect = forwardRef<
   const countryOptions = useMemo(() => {
     return Array.from(new Map(countries.map((country) => [
       country.iso_2,
-      { value: country.iso_2, label: country.display_name },
+      { value: country.iso_2, label: country.display_name ?? country.name ?? country.iso_2 ?? "" },
     ])).values()).sort((a, b) => a.label.localeCompare(b.label))
   }, [countries])
 
