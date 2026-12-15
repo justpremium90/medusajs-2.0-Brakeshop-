@@ -1,16 +1,17 @@
 export const PIPGARDEN_COMPANY = {
-  displayName: "Pip Garden",
-  legalName: "Lorem ipsum",
-  streetAddress: "Lorem ipsum",
-  addressLocality: "Lorem ipsum",
-  addressRegion: "Lorem ipsum",
-  addressCountry: "TR",
-  address: "Lorem ipsum",
-  telephone: "Lorem ipsum",
-  telephoneDisplay: "Lorem ipsum",
-  email: "Lorem ipsum",
-  taxOffice: "Lorem ipsum",
-  taxNumber: "Lorem ipsum",
+  "displayName": "Pip Garden",
+  "legalName": "MANNHEIM ENDÜSTRİYEL PLASTİK SANAYİ VE TİCARET ANONİM ŞİRKETİ",
+  "streetAddress": "İkitelli OSB Mah. Biksan B2 Blok Sk. Biksan B2 No: 39",
+  "addressLocality": "Başakşehir",
+  "addressRegion": "İstanbul",
+  "addressCountry": "TR",
+  "address": "İkitelli OSB Mah. Biksan B2 Blok Sk. Biksan B2 No: 39, Başakşehir / İstanbul",
+  "telephone": "+905315797842",
+  "telephoneDisplay": "0531 579 78 42",
+  "email": "info@pipgarden.com",
+  "taxOffice": "İkitelli Vergi Dairesi",
+  "taxNumber": "6121804605"
 } as const
+
 // Retain the export for existing legal-page consumers.
 export const BRAKESHOP_COMPANY = PIPGARDEN_COMPANY

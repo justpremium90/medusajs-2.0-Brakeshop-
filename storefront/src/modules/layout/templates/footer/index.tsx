@@ -56,31 +56,20 @@ export default function Footer() {
           <h2 className="mb-5 text-[11px] uppercase tracking-widest text-white/45">
             <T>İletişim</T>
           </h2>
-          <dl className="space-y-3 text-xs">
-            <div>
-              <dt className="text-white/45">
-                <T>Telefon / WhatsApp</T>
-              </dt>
-              <dd className="mt-1">
-                <T>{company.telephoneDisplay}</T>
-              </dd>
-            </div>
-            <div>
-              <dt className="text-white/45">
-                <T>E-posta</T>
-              </dt>
-              <dd className="mt-1">
-                <T>{company.email}</T>
-              </dd>
-            </div>
-            <div>
-              <dt className="text-white/45">
-                <T>Adres</T>
-              </dt>
-              <dd className="mt-1">
-                <T>{company.address}</T>
-              </dd>
-            </div>
+          <dl className="space-y-4 text-xs leading-6">
+            {[
+              ["Şirket unvanı", company.legalName],
+              ["Adres", company.address],
+              ["Telefon / WhatsApp", company.telephoneDisplay],
+              ["E-posta", company.email],
+              ["Vergi dairesi", company.taxOffice],
+              ["Vergi numarası", company.taxNumber],
+            ].filter(([, value]) => Boolean(value)).map(([label, value]) => (
+              <div key={label}>
+                <dt className="text-white/45"><T>{label}</T></dt>
+                <dd className="mt-1 break-words"><T>{value}</T></dd>
+              </div>
+            ))}
           </dl>
         </div>
       </div>
@@ -90,9 +79,13 @@ export default function Footer() {
         </p>
         <div className="flex flex-wrap gap-5">
           {[
-            ["Gizlilik", "/privacy-policy"],
-            ["Teslimat ve iade", "/kargo-teslimat"],
-            ["Mesafeli satış", "/mesafeli-satis-sozlesmesi"],
+            ["Güvenli alışveriş", "/ssl-sertifikasi"],
+            ["Teslimat ve İade Şartları", "/teslimat-ve-iade-sartlari"],
+            ["Ön Bilgilendirme Formu", "/on-bilgilendirme-formu"],
+            ["Mesafeli Satış Sözleşmesi", "/mesafeli-satis-sozlesmesi"],
+            ["Cayma Formu", "/cayma-formu"],
+            ["Gizlilik Politikası", "/privacy-policy"],
+            ["Kullanım Koşulları", "/kullanim-kosullari"],
           ].map(([label, href]) => (
             <LocalizedClientLink key={href} href={href}>
               <T>{label}</T>
