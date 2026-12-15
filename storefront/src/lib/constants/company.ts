@@ -6,10 +6,10 @@ export const PIPGARDEN_COMPANY = {
   "addressRegion": "İstanbul",
   "addressCountry": "TR",
   "address": "İkitelli OSB Mah. Biksan B2 Blok Sk. Biksan B2 No: 39, Başakşehir / İstanbul",
-  "telephone": "",
-  "telephoneDisplay": "",
-  "email": "",
-  "taxOffice": "",
+  "telephone": "+905315797842",
+  "telephoneDisplay": "0531 579 78 42",
+  "email": "info@pipgarden.com",
+  "taxOffice": "İkitelli Vergi Dairesi",
   "taxNumber": ""
 } as const
 
