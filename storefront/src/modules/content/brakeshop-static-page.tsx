@@ -51,7 +51,8 @@ export const brakeshopPages: Record<BrakeshopPageKey, PageContent> = {
           `İş yeri ve yazılı başvuru adresi: ${company.address}`,
           `E-posta: ${company.email}`,
           `Telefon: ${company.telephoneDisplay}`,
-          `Vergi dairesi: ${company.taxOffice}`
+          `Vergi dairesi: ${company.taxOffice}`,
+          `Vergi numarası: ${company.taxNumber}`
         ]
       }
     ]
@@ -90,7 +91,8 @@ export const brakeshopPages: Record<BrakeshopPageKey, PageContent> = {
           `İş yeri ve yazılı başvuru adresi: ${company.address}`,
           `E-posta: ${company.email}`,
           `Telefon: ${company.telephoneDisplay}`,
-          `Vergi dairesi: ${company.taxOffice}`
+          `Vergi dairesi: ${company.taxOffice}`,
+          `Vergi numarası: ${company.taxNumber}`
         ]
       },
       {
@@ -129,7 +131,8 @@ export const brakeshopPages: Record<BrakeshopPageKey, PageContent> = {
           `İş yeri ve yazılı başvuru adresi: ${company.address}`,
           `E-posta: ${company.email}`,
           `Telefon: ${company.telephoneDisplay}`,
-          `Vergi dairesi: ${company.taxOffice}`
+          `Vergi dairesi: ${company.taxOffice}`,
+          `Vergi numarası: ${company.taxNumber}`
         ]
       },
       {
@@ -185,7 +188,8 @@ export const brakeshopPages: Record<BrakeshopPageKey, PageContent> = {
           `İş yeri ve yazılı başvuru adresi: ${company.address}`,
           `E-posta: ${company.email}`,
           `Telefon: ${company.telephoneDisplay}`,
-          `Vergi dairesi: ${company.taxOffice}`
+          `Vergi dairesi: ${company.taxOffice}`,
+          `Vergi numarası: ${company.taxNumber}`
         ]
       },
       {
@@ -241,7 +245,8 @@ export const brakeshopPages: Record<BrakeshopPageKey, PageContent> = {
           `İş yeri ve yazılı başvuru adresi: ${company.address}`,
           `E-posta: ${company.email}`,
           `Telefon: ${company.telephoneDisplay}`,
-          `Vergi dairesi: ${company.taxOffice}`
+          `Vergi dairesi: ${company.taxOffice}`,
+          `Vergi numarası: ${company.taxNumber}`
         ]
       },
       {
@@ -271,7 +276,8 @@ export const brakeshopPages: Record<BrakeshopPageKey, PageContent> = {
           `İş yeri ve yazılı başvuru adresi: ${company.address}`,
           `E-posta: ${company.email}`,
           `Telefon: ${company.telephoneDisplay}`,
-          `Vergi dairesi: ${company.taxOffice}`
+          `Vergi dairesi: ${company.taxOffice}`,
+          `Vergi numarası: ${company.taxNumber}`
         ]
       },
       {
@@ -324,7 +330,8 @@ export const brakeshopPages: Record<BrakeshopPageKey, PageContent> = {
           `İş yeri ve yazılı başvuru adresi: ${company.address}`,
           `E-posta: ${company.email}`,
           `Telefon: ${company.telephoneDisplay}`,
-          `Vergi dairesi: ${company.taxOffice}`
+          `Vergi dairesi: ${company.taxOffice}`,
+          `Vergi numarası: ${company.taxNumber}`
         ]
       },
       {
@@ -377,7 +384,8 @@ export const brakeshopPages: Record<BrakeshopPageKey, PageContent> = {
           `İş yeri ve yazılı başvuru adresi: ${company.address}`,
           `E-posta: ${company.email}`,
           `Telefon: ${company.telephoneDisplay}`,
-          `Vergi dairesi: ${company.taxOffice}`
+          `Vergi dairesi: ${company.taxOffice}`,
+          `Vergi numarası: ${company.taxNumber}`
         ]
       },
       {
@@ -429,7 +437,8 @@ export const brakeshopPages: Record<BrakeshopPageKey, PageContent> = {
           `İş yeri ve yazılı başvuru adresi: ${company.address}`,
           `E-posta: ${company.email}`,
           `Telefon: ${company.telephoneDisplay}`,
-          `Vergi dairesi: ${company.taxOffice}`
+          `Vergi dairesi: ${company.taxOffice}`,
+          `Vergi numarası: ${company.taxNumber}`
         ]
       },
       {
