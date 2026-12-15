@@ -123,10 +123,11 @@ export default async function configureCheckoutCountries({ container }: ExecArgs
   const profiles = await fulfillment.listShippingProfiles({}, { take: 100 })
   if (!profiles.length) throw new Error("Shipping profile not found")
   const options = await fulfillment.listShippingOptions(
-    { service_zone_id: zone.id }, { take: 100 }
+    {}, { take: 1000 }
   )
   for (const profile of profiles) {
-    if (options.some((option) => option.shipping_profile_id === profile.id &&
+    if (options.some((option) => option.service_zone_id === zone.id &&
+      option.shipping_profile_id === profile.id &&
       option.name === "Ücretsiz Kargo")) continue
     await createShippingOptionsWorkflow(container).run({
       input: [{
