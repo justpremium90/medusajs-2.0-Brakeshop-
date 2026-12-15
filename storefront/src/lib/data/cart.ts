@@ -15,7 +15,7 @@ import {
   setCartId,
 } from "./cookies"
 import { getProductsById } from "./products"
-import { getRegion, listRegions } from "./regions"
+import { getRegion } from "./regions"
 
 /**
  * The cart is cached under a tag scoped to this visitor, and every mutation
@@ -349,8 +349,16 @@ export async function submitPromotionForm(
 }
 
 // TODO: Pass a POJO instead of a form entity here
+async function getCheckoutRegions() {
+  const { regions } = await sdk.client.fetch<HttpTypes.StoreRegionListResponse>(
+    "/store/regions",
+    { method: "GET", cache: "no-store" }
+  )
+  return regions
+}
+
 export async function getCheckoutCountries() {
-  const regions = await listRegions()
+  const regions = await getCheckoutRegions()
   return (regions ?? []).flatMap((region) => region.countries ?? [])
 }
 
@@ -397,7 +405,7 @@ export async function setAddresses(currentState: unknown, formData: FormData) {
         phone: formData.get("billing_address.phone"),
       }
     const countryCode = String(data.shipping_address.country_code ?? "").toLowerCase()
-    const regions = await listRegions()
+    const regions = await getCheckoutRegions()
     const region = regions?.find((candidate) =>
       candidate.countries?.some((country) => country.iso_2 === countryCode)
     )
