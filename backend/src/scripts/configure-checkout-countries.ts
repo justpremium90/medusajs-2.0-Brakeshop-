@@ -1,6 +1,6 @@
 import { ExecArgs } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys, Modules } from "@medusajs/framework/utils"
-import { updateRegionsWorkflow } from "@medusajs/medusa/core-flows"
+import { updateRegionsWorkflow, createShippingOptionsWorkflow, linkSalesChannelsToStockLocationWorkflow, updateServiceZonesWorkflow } from "@medusajs/medusa/core-flows"
 
 // Additive, restart-safe setup scoped to Pip Garden's production project.
 const PROJECT_ID = "305976c2-d96e-47da-8ba5-9342c0d317c7"
@@ -59,6 +59,98 @@ export default async function configureCheckoutCountries({ container }: ExecArgs
     }
     throw error
   }
+
+  const fulfillment = container.resolve(Modules.FULFILLMENT)
+  const stores = container.resolve(Modules.STORE)
+  const query = container.resolve(ContainerRegistrationKeys.QUERY)
+  const link = container.resolve(ContainerRegistrationKeys.LINK)
+  const [store] = await stores.listStores()
+  const salesChannelId = process.env.GARDEN_SALES_CHANNEL_ID || store?.default_sales_channel_id
+  if (!salesChannelId) throw new Error("Sales channel not found")
+  const { data: locations } = await query.graph({
+    entity: "stock_location",
+    fields: ["id", "fulfillment_providers.id", "fulfillment_sets.id", "sales_channels.id"],
+  })
+  const location = locations.find((entry) => entry.id === store.default_location_id) ||
+    locations.find((entry) => entry.sales_channels?.some((channel) => channel.id === salesChannelId)) ||
+    locations[0]
+  if (!location) throw new Error("Stock location not found")
+  if (!location.sales_channels?.some((channel) => channel.id === salesChannelId)) {
+    await linkSalesChannelsToStockLocationWorkflow(container).run({
+      input: { id: location.id, add: [salesChannelId] },
+    })
+  }
+  if (!location.fulfillment_providers?.some((provider) => provider.id === "manual_manual")) {
+    await link.create({
+      [Modules.STOCK_LOCATION]: { stock_location_id: location.id },
+      [Modules.FULFILLMENT]: { fulfillment_provider_id: "manual_manual" },
+    })
+  }
+  const setName = "Pip Garden international delivery"
+  const [existingSet] = await fulfillment.listFulfillmentSets(
+    { name: setName }, { relations: ["service_zones", "service_zones.geo_zones"] }
+  )
+  const set = existingSet || await fulfillment.createFulfillmentSets({
+    name: setName,
+    type: "shipping",
+    service_zones: [{
+      name: "Pip Garden destinations",
+      geo_zones: countries.map((country_code) => ({ type: "country" as const, country_code })),
+    }],
+  })
+  if (!location.fulfillment_sets?.some((entry) => entry.id === set.id)) {
+    await link.create({
+      [Modules.STOCK_LOCATION]: { stock_location_id: location.id },
+      [Modules.FULFILLMENT]: { fulfillment_set_id: set.id },
+    })
+  }
+  const zone = set.service_zones[0]
+  const covered = new Set((zone.geo_zones ?? []).map((geo) => geo.country_code))
+  const missing = countries.filter((code) => !covered.has(code))
+  if (existingSet && missing.length) {
+    await updateServiceZonesWorkflow(container).run({
+      input: {
+        selector: { id: zone.id },
+        update: {
+          geo_zones: [
+            ...(zone.geo_zones ?? []).map((geo) => ({ id: geo.id })),
+            ...missing.map((country_code) => ({ type: "country" as const, country_code })),
+          ],
+        },
+      },
+    })
+  }
+  const profiles = await fulfillment.listShippingProfiles({}, { take: 100 })
+  if (!profiles.length) throw new Error("Shipping profile not found")
+  const options = await fulfillment.listShippingOptions(
+    {}, { take: 1000 }
+  )
+  for (const profile of profiles) {
+    if (options.some((option) => option.service_zone_id === zone.id &&
+      option.shipping_profile_id === profile.id &&
+      option.name === "Ücretsiz Kargo")) continue
+    await createShippingOptionsWorkflow(container).run({
+      input: [{
+        name: "Ücretsiz Kargo",
+        price_type: "flat",
+        provider_id: "manual_manual",
+        service_zone_id: zone.id,
+        shipping_profile_id: profile.id,
+        type: {
+          label: "Ücretsiz Kargo",
+          description: "Desteklenen ülkelere ücretsiz teslimat.",
+          code: "pipgarden-free",
+        },
+        prices: [{ currency_code: "try", amount: 0 }, { region_id: region.id, amount: 0 }],
+        rules: [
+          { attribute: "enabled_in_store", value: "true", operator: "eq" },
+          { attribute: "is_return", value: "false", operator: "eq" },
+        ],
+      }],
+    })
+  }
+  logger.info("[Pip Garden checkout] Free shipping ready for " + countries.length + " destinations")
+
   const skipped = CHECKOUT_COUNTRIES.filter((code) => !countries.includes(code))
   logger.info("[Pip Garden checkout] TRY countries ready: " + countries.join(", ") +
     (skipped.length ? "; unavailable/already assigned: " + skipped.join(", ") : ""))
