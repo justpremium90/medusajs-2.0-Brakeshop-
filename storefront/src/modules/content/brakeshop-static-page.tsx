@@ -48,7 +48,10 @@ export const brakeshopPages: Record<BrakeshopPageKey, PageContent> = {
         "title": "Satıcı bilgileri",
         "body": [
           `Pip Garden / ${company.legalName}`,
-          `İş yeri ve yazılı başvuru adresi: ${company.address}`
+          `İş yeri ve yazılı başvuru adresi: ${company.address}`,
+          `E-posta: ${company.email}`,
+          `Telefon: ${company.telephoneDisplay}`,
+          `Vergi dairesi: ${company.taxOffice}`
         ]
       }
     ]
@@ -84,7 +87,10 @@ export const brakeshopPages: Record<BrakeshopPageKey, PageContent> = {
         "title": "Satıcı bilgileri",
         "body": [
           `Pip Garden / ${company.legalName}`,
-          `İş yeri ve yazılı başvuru adresi: ${company.address}`
+          `İş yeri ve yazılı başvuru adresi: ${company.address}`,
+          `E-posta: ${company.email}`,
+          `Telefon: ${company.telephoneDisplay}`,
+          `Vergi dairesi: ${company.taxOffice}`
         ]
       },
       {
@@ -120,7 +126,10 @@ export const brakeshopPages: Record<BrakeshopPageKey, PageContent> = {
         "title": "Satıcı bilgileri",
         "body": [
           `Pip Garden / ${company.legalName}`,
-          `İş yeri ve yazılı başvuru adresi: ${company.address}`
+          `İş yeri ve yazılı başvuru adresi: ${company.address}`,
+          `E-posta: ${company.email}`,
+          `Telefon: ${company.telephoneDisplay}`,
+          `Vergi dairesi: ${company.taxOffice}`
         ]
       },
       {
@@ -173,7 +182,10 @@ export const brakeshopPages: Record<BrakeshopPageKey, PageContent> = {
         "title": "Satıcı bilgileri",
         "body": [
           `Pip Garden / ${company.legalName}`,
-          `İş yeri ve yazılı başvuru adresi: ${company.address}`
+          `İş yeri ve yazılı başvuru adresi: ${company.address}`,
+          `E-posta: ${company.email}`,
+          `Telefon: ${company.telephoneDisplay}`,
+          `Vergi dairesi: ${company.taxOffice}`
         ]
       },
       {
@@ -226,7 +238,10 @@ export const brakeshopPages: Record<BrakeshopPageKey, PageContent> = {
         "title": "Satıcı bilgileri",
         "body": [
           `Pip Garden / ${company.legalName}`,
-          `İş yeri ve yazılı başvuru adresi: ${company.address}`
+          `İş yeri ve yazılı başvuru adresi: ${company.address}`,
+          `E-posta: ${company.email}`,
+          `Telefon: ${company.telephoneDisplay}`,
+          `Vergi dairesi: ${company.taxOffice}`
         ]
       },
       {
@@ -253,7 +268,10 @@ export const brakeshopPages: Record<BrakeshopPageKey, PageContent> = {
         "title": "Satıcı bilgileri",
         "body": [
           `Pip Garden / ${company.legalName}`,
-          `İş yeri ve yazılı başvuru adresi: ${company.address}`
+          `İş yeri ve yazılı başvuru adresi: ${company.address}`,
+          `E-posta: ${company.email}`,
+          `Telefon: ${company.telephoneDisplay}`,
+          `Vergi dairesi: ${company.taxOffice}`
         ]
       },
       {
@@ -303,7 +321,10 @@ export const brakeshopPages: Record<BrakeshopPageKey, PageContent> = {
         "title": "Satıcı bilgileri",
         "body": [
           `Pip Garden / ${company.legalName}`,
-          `İş yeri ve yazılı başvuru adresi: ${company.address}`
+          `İş yeri ve yazılı başvuru adresi: ${company.address}`,
+          `E-posta: ${company.email}`,
+          `Telefon: ${company.telephoneDisplay}`,
+          `Vergi dairesi: ${company.taxOffice}`
         ]
       },
       {
@@ -353,7 +374,10 @@ export const brakeshopPages: Record<BrakeshopPageKey, PageContent> = {
         "title": "Satıcı bilgileri",
         "body": [
           `Pip Garden / ${company.legalName}`,
-          `İş yeri ve yazılı başvuru adresi: ${company.address}`
+          `İş yeri ve yazılı başvuru adresi: ${company.address}`,
+          `E-posta: ${company.email}`,
+          `Telefon: ${company.telephoneDisplay}`,
+          `Vergi dairesi: ${company.taxOffice}`
         ]
       },
       {
@@ -402,7 +426,10 @@ export const brakeshopPages: Record<BrakeshopPageKey, PageContent> = {
         "title": "Satıcı bilgileri",
         "body": [
           `Pip Garden / ${company.legalName}`,
-          `İş yeri ve yazılı başvuru adresi: ${company.address}`
+          `İş yeri ve yazılı başvuru adresi: ${company.address}`,
+          `E-posta: ${company.email}`,
+          `Telefon: ${company.telephoneDisplay}`,
+          `Vergi dairesi: ${company.taxOffice}`
         ]
       },
       {
