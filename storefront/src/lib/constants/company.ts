@@ -10,7 +10,7 @@ export const PIPGARDEN_COMPANY = {
   "telephoneDisplay": "0531 579 78 42",
   "email": "info@pipgarden.com",
   "taxOffice": "İkitelli Vergi Dairesi",
-  "taxNumber": ""
+  "taxNumber": "6121804605"
 } as const
 
 // Retain the export for existing legal-page consumers.
