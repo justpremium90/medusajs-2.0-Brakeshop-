@@ -28,13 +28,36 @@ export const brakeshopPages: Record<BrakeshopPageKey, PageContent> = {
   about: {
     eyebrow: "Pip Garden",
     title: "Hakkımızda",
-    description: "Açık havada, kendinize ait bir yaşam alanı.",
+    description: "Bahçede, terasta ve balkonda yaşama yer açın.",
     sections: [
       {
-        title: "Dışarıda yaşam",
+        title: "Açık havada size ait bir alan",
         body: [
-          "Pip Garden; bahçe, teras ve balkonlar için oturma gruplarını, salıncakları, masa takımlarını ve tamamlayıcı parçaları bir araya getirir.",
-          "İroko, alüminyum ve örgü dokular arasından alanınıza uyan malzemeyi; ölçü ve renk seçenekleriyle birlikte keşfedin.",
+          "Bir sabah kahvesi, uzun bir akşam yemeği ya da günün sonunda kısa bir mola. Pip Garden, evin dışındaki alanları da günlük yaşamın bir parçası olarak görür.",
+          "Bahçe, teras ve balkonlar için oturma grupları, masa takımları, salıncaklar ve tamamlayıcı mobilyaları bir araya getiriyoruz. Amacımız, alanınızın ölçülerine ve kullanım alışkanlıklarınıza uygun parçaları bulmanızı kolaylaştırmak.",
+        ],
+      },
+      {
+        title: "Alanınıza uygun seçimler",
+        body: [
+          "İroko ahşap, alüminyum ve örgü dokulu seçenekleri; ürünün ölçüleri, malzemesi ve takım içeriğiyle birlikte inceleyebilirsiniz. Renk ve minder seçenekleri bulunan ürünlerde, sunulan alternatifler ürün sayfasında yer alır.",
+          "Seçim yaparken yalnızca görünümü değil; kaç kişilik bir alan istediğinizi, yerleşim ölçülerini ve bakım ihtiyaçlarını da düşünmenizi öneriyoruz. Ürüne özgü kullanım ve bakım talimatlarını esas alın.",
+        ],
+      },
+      {
+        title: "Sipariş öncesi iletişim",
+        body: [
+          "Ürün ölçüleri, seçenekler ve siparişinizle ilgili sorularınız için bize ulaşabilirsiniz. Teslimat kapsamını ve ürün bilgilerini sipariş vermeden önce birlikte netleştirebiliriz.",
+          `E-posta: ${company.email}`,
+          `Telefon: ${company.telephoneDisplay}`,
+        ],
+      },
+      {
+        title: "Şirket bilgilerimiz",
+        body: [
+          `Pip Garden’ın satış işlemleri ${company.legalName} tarafından yürütülür.`,
+          `Adres: ${company.address}`,
+          `Vergi dairesi: ${company.taxOffice} · Vergi numarası: ${company.taxNumber}`,
         ],
       },
     ],
