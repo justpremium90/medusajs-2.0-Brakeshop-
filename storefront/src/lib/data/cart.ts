@@ -15,7 +15,7 @@ import {
   setCartId,
 } from "./cookies"
 import { getProductsById } from "./products"
-import { getRegion } from "./regions"
+import { getRegion, listRegions } from "./regions"
 
 /**
  * The cart is cached under a tag scoped to this visitor, and every mutation
@@ -349,6 +349,11 @@ export async function submitPromotionForm(
 }
 
 // TODO: Pass a POJO instead of a form entity here
+export async function getCheckoutCountries() {
+  const regions = await listRegions()
+  return (regions ?? []).flatMap((region) => region.countries ?? [])
+}
+
 export async function setAddresses(currentState: unknown, formData: FormData) {
   try {
     if (!formData) {
@@ -391,6 +396,13 @@ export async function setAddresses(currentState: unknown, formData: FormData) {
         province: formData.get("billing_address.province"),
         phone: formData.get("billing_address.phone"),
       }
+    const countryCode = String(data.shipping_address.country_code ?? "").toLowerCase()
+    const regions = await listRegions()
+    const region = regions?.find((candidate) =>
+      candidate.countries?.some((country) => country.iso_2 === countryCode)
+    )
+    if (!region) throw new Error("Selected country is not available for checkout")
+    data.region_id = region.id
     await updateCart(data)
   } catch (e: any) {
     return e.message
