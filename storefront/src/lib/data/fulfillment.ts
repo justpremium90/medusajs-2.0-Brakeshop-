@@ -1,7 +1,6 @@
 import { sdk } from "@lib/config"
 import { HttpTypes } from "@medusajs/types"
 import { cache } from "react"
-import { getCacheDirectives } from "./cookies"
 
 // See the note in regions.ts for why this is a client.fetch call rather than
 // the sdk.store.* helper.
@@ -12,10 +11,15 @@ export const listCartShippingMethods = cache(async function (cartId: string) {
       {
         method: "GET",
         query: { cart_id: cartId },
-        ...(await getCacheDirectives("shipping")),
+        cache: "no-store",
       }
     )
-    .then(({ shipping_options }) => shipping_options)
+    .then(({ shipping_options }) =>
+      shipping_options.filter((option) =>
+        option.price_type === "calculated" ||
+        ("amount" in option && typeof option.amount === "number")
+      )
+    )
     .catch(() => {
       return null
     })
