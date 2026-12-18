@@ -1,8 +1,10 @@
 "use client"
 
+import { usePathname } from "next/navigation"
 import FilterRadioGroup from "@modules/common/components/filter-radio-group"
 
 export type SortOptions =
+  | "featured"
   | "relevance"
   | "price_asc"
   | "price_desc"
@@ -36,9 +38,12 @@ const SortProducts = ({
   setQueryParams,
   search = false,
 }: SortProductsProps) => {
+  const pathname = usePathname()
   const visibleOptions = search
     ? [{ value: "relevance" as const, label: "En alakalı" }, ...sortOptions]
-    : sortOptions
+    : /\/store\/?$/.test(pathname)
+      ? [{ value: "featured" as const, label: "Öne çıkanlar" }, ...sortOptions]
+      : sortOptions
   const handleChange = (value: SortOptions) => {
     setQueryParams("sortBy", value)
   }

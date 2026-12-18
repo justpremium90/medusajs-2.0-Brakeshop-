@@ -137,6 +137,12 @@ export const getProductsListWithSort = cache(async function ({
   queryParams?: HttpTypes.StoreProductListParams
 }> {
   const limit = queryParams?.limit || 12
+  if (sortBy === "featured") {
+    queryParams = {
+      ...queryParams,
+      fields: "*variants.calculated_price,+variants.inventory_quantity,*categories",
+    }
+  }
 
   const {
     response: { products, count },

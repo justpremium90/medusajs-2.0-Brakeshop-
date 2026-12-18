@@ -22,7 +22,7 @@ const StoreTemplate = async ({
   countryCode: string
 }) => {
   const pageNumber = page ? parseInt(page) : 1
-  const sort = sortBy || "created_at"
+  const sort = sortBy || "featured"
   const listingSettings = await getProductListingSettings()
   const isCharlotteStyle = listingSettings.layout_style === "charlotte"
   const isTechnicalStyle = listingSettings.layout_style === "technical"
