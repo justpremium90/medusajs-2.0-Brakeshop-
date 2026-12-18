@@ -50,7 +50,9 @@ const PerformanceToolbar = ({
   const searchParams = useSearchParams()
   const visibleSortOptions = search
     ? [{ value: "relevance" as const, label: "En alakalı" }, ...sortOptions]
-    : sortOptions
+    : /\/store\/?$/.test(pathname)
+      ? [{ value: "featured" as const, label: "Öne çıkanlar" }, ...sortOptions]
+      : sortOptions
 
   useEffect(() => {
     if (!filtersOpen) {

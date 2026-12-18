@@ -38,8 +38,15 @@ export function sortProducts(
     })
   }
 
-  if (sortBy === "created_at") {
+  if (sortBy === "featured" || sortBy === "created_at") {
+    const isSeating = (product: MinPricedProduct) =>
+      product.categories?.some((category) => category.handle === "oturma-gruplari") ?? false
+
     sortedProducts.sort((a, b) => {
+      if (sortBy === "featured") {
+        const priority = Number(isSeating(b)) - Number(isSeating(a))
+        if (priority) return priority
+      }
       return (
         new Date(b.created_at!).getTime() - new Date(a.created_at!).getTime()
       )

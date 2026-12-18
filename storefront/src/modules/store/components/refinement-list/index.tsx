@@ -15,6 +15,7 @@ type RefinementListProps = {
 
 const sortLabels: Record<SortOptions, string> = {
   relevance: "En alakalı",
+  featured: "Öne çıkanlar",
   created_at: "En yeni",
   price_asc: "Düşük fiyat",
   price_desc: "Yüksek fiyat",

@@ -1,13 +1,13 @@
 export const GARDEN_CATEGORIES = [
   {
-    label: "Salıncak Takımı",
-    handle: "salincak-takimlari",
-    href: "/categories/salincak-takimlari",
-  },
-  {
     label: "Oturma Grubu",
     handle: "oturma-gruplari",
     href: "/categories/oturma-gruplari",
+  },
+  {
+    label: "Salıncak Takımı",
+    handle: "salincak-takimlari",
+    href: "/categories/salincak-takimlari",
   },
   {
     label: "Köşe Takımı",
